@@ -1,0 +1,15 @@
+"""Web routes — pages a person opens in the browser."""
+
+import os
+
+from flask import Blueprint, send_from_directory
+
+web = Blueprint("web", __name__)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+@web.route("/")
+def home():
+    """Show the Astro Resume home page."""
+    return send_from_directory(PROJECT_ROOT, "index.html")
+
